@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Qanat Lantern Keeper — Light 7 Lamps, Free 3 Sluices Before Dawn</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="app" aria-label="Qanat Lantern Keeper point and click game">
+    <header id="hud">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true"></div>
+        <div>
+          <h1>Qanat Lantern Keeper</h1>
+          <p id="objectiveLine">Light 7 lamps • Free 3 sluices • Earn 12 witness marks before dawn</p>
+        </div>
+      </div>
+      <div class="meters" aria-label="progress meters">
+        <span id="lampMeter">Lamps 0/7</span>
+        <span id="sluiceMeter">Sluices 0/3</span>
+        <span id="markMeter">Marks 0/12</span>
+        <span id="dawnMeter">Dawn 14:00</span>
+        <span id="scoreMeter">Score 0</span>
+      </div>
+    </header>
+
+    <section id="stageWrap">
+      <canvas id="stage" width="960" height="540" aria-label="painted qanat scene"></canvas>
+      <div id="cursorTag" aria-hidden="true">Look</div>
+      <div id="toast" role="status" aria-live="polite"></div>
+      <aside id="questPanel" aria-label="quest log">
+        <h2>Keeper's ledger</h2>
+        <p id="questText">Ask Keeper Nima why the lower lamps went dark.</p>
+        <ul id="questList"></ul>
+      </aside>
+    </section>
+
+    <section id="dialogue" aria-label="dialogue">
+      <div class="speaker" id="speakerName">Narrator</div>
+      <p id="dialogueText">Dusk settles over the qanat mouth. Seven lamps should guide the water crew home.</p>
+      <div id="choices"></div>
+    </section>
+
+    <section id="verbs" aria-label="verbs">
+      <button data-verb="look" class="verb active">Look</button>
+      <button data-verb="use" class="verb">Use</button>
+      <button data-verb="talk" class="verb">Talk</button>
+      <button data-verb="give" class="verb">Give</button>
+      <button id="hintButton" class="verb hint">Hint</button>
+      <span id="verbHint">Click a glowing hotspot. Select an object, then click where it belongs.</span>
+    </section>
+
+    <section id="inventory" aria-label="inventory strip">
+      <span class="inventory-title">Inventory</span>
+      <div id="inventoryItems"></div>
+    </section>
+  </main>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
