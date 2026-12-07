@@ -1,6 +1,6 @@
 import { ITEMS, createState, questLines, questText, scoreState } from './state.js';
 import { hotspotAt, sceneById } from './scenes.js';
-import { keeperChoice } from './dialogue.js';
+import { apprenticeChoice, keeperChoice } from './dialogue.js';
 import { applyVerb } from './puzzles.js';
 import { drawGame } from './render.js';
 import { stageShot } from './shots.js';
@@ -60,7 +60,8 @@ function renderChoices() {
     button.className = 'choice';
     button.textContent = choice.label;
     button.addEventListener('click', () => {
-      keeperChoice(state, choice.action);
+      if (choice.action.startsWith('sara')) apprenticeChoice(state, choice.action);
+      else keeperChoice(state, choice.action);
       playClick();
       syncUi();
     });
@@ -69,9 +70,9 @@ function renderChoices() {
 }
 
 function syncUi() {
-  els.lampMeter.textContent = `Lamps ${state.lampsLit.size}/7`;
-  els.sluiceMeter.textContent = `Sluices ${state.sluicesOpen.size}/3`;
-  els.markMeter.textContent = `Marks ${state.marks}/12`;
+  els.lampMeter.textContent = `Lamps ${state.lampsLit.size}/12`;
+  els.sluiceMeter.textContent = `Sluices ${state.sluicesOpen.size}/4`;
+  els.markMeter.textContent = `Marks ${state.marks}/20`;
   els.dawnMeter.textContent = `Dawn ${formatDawn(state.dawnSeconds)}`;
   els.scoreMeter.textContent = `Score ${scoreState(state)}`;
   els.questText.textContent = questText(state);

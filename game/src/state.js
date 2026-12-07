@@ -5,6 +5,9 @@ export const ITEMS = {
   copperCup: { id: 'copperCup', name: 'Copper cup', icon: '◡', blurb: 'Keeper Nima’s measuring cup.' },
   claySeal: { id: 'claySeal', name: 'Clay seal', icon: '⬢', blurb: 'A stamped permit for the lower gallery.' },
   wetRope: { id: 'wetRope', name: 'Wet rope', icon: '∿', blurb: 'Rope that will not burn near lamp oil.' },
+  flintStone: { id: 'flintStone', name: 'Flint stone', icon: '✧', blurb: 'A struck flint wakes cold wicks.' },
+  waxTablet: { id: 'waxTablet', name: 'Wax tablet', icon: '▤', blurb: 'Three clue marks pressed in wax.' },
+  reedKey: { id: 'reedKey', name: 'Reed key', icon: '⚷', blurb: 'A light key for the east sluice.' },
 };
 
 export function createState() {
@@ -28,11 +31,19 @@ export function createState() {
       bowlRead: false,
       ropeTaken: false,
       wickTaken: false,
+      flintTaken: false,
+      reedKeyTaken: false,
+      saraMet: false,
+      tabletGiven: false,
+      clue1: false,
+      clue2: false,
+      clue3: false,
+      dialSolved: false,
       ending: false,
     },
     dialogue: {
       speaker: 'Narrator',
-      text: 'Dusk settles over the qanat mouth. Seven lamps should guide the water crew home.',
+      text: 'Dusk settles over the qanat mouth. Twelve lamps should guide the water crew home.',
       choices: [],
     },
     toast: '',
@@ -67,12 +78,18 @@ export function scoreState(state) {
   return Math.max(0, lampPoints + sluicePoints + markPoints - hintPenalty - clickPenalty);
 }
 
+export function clueCount(state) {
+  return (state.flags.clue1 ? 1 : 0) + (state.flags.clue2 ? 1 : 0) + (state.flags.clue3 ? 1 : 0);
+}
+
 export function questLines(state) {
   const lines = [];
   lines.push(state.flags.metKeeper ? 'Keeper Nima trusts your errand.' : 'Ask Keeper Nima about the dark lamps.');
   lines.push(state.flags.cupReturned ? 'The copper cup is back in Nima’s hand.' : 'Return Nima’s copper cup after measuring the flow.');
   lines.push(state.flags.bowlRead ? 'The water-clock bowl shows the safe minute.' : 'Read the fenjaan bowl in the clock room.');
-  lines.push(`Lamps lit: ${state.lampsLit.size}/7. Sluices free: ${state.sluicesOpen.size}/3.`);
+  lines.push(state.flags.dialSolved ? 'The mosaic dial is set to 7-2-3.' : clueCount(state) >= 3 ? 'All three clues found. Set the mosaic dial with the wax tablet: 7-2-3.' : `Clues found: ${clueCount(state)}/3. The mosaic dial waits for all three.`);
+  lines.push(state.flags.saraMet ? 'Apprentice Sara remembers your wick.' : 'Apprentice Sara studies the dial in the clock room.');
+  lines.push(`Lamps lit: ${state.lampsLit.size}/12. Sluices free: ${state.sluicesOpen.size}/4. Marks ${state.marks}/20.`);
   return lines;
 }
 
@@ -81,8 +98,10 @@ export function questText(state) {
   if (!state.flags.metKeeper) return 'Ask Keeper Nima why the lower lamps went dark.';
   if (!state.flags.cupReturned) return 'Fill the copper cup at the channel, read the bowl, then return the cup.';
   if (!state.flags.sealStamped) return 'Stamp the clay seal in the clock room before opening locked sluices.';
-  if (state.lampsLit.size < 7) return 'Oil and wick the lamp niches; wet rope makes the high niches safe.';
-  if (state.sluicesOpen.size < 3) return 'Use the brass key and the bowl’s safe minute on the sluice wheels.';
+  if (clueCount(state) < 3) return 'Find the three clues: Sara’s tablet, the dial’s mark, and the kiln’s ash.';
+  if (!state.flags.dialSolved) return 'Set the mosaic dial with the wax tablet: 7-2-3.';
+  if (state.lampsLit.size < 12) return 'Oil and wick the lamp niches; cold wicks need a struck flint, wet rope makes the high niches safe.';
+  if (state.sluicesOpen.size < 4) return 'Use the brass key and the bowl’s safe minute on the sluice wheels; the east wheel wants the reed key.';
   return 'Return to the qanat mouth and ring the dawn bell.';
 }
 

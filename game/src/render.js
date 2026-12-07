@@ -60,6 +60,15 @@ function drawKeeper(ctx, x, y) {
   ctx.fillStyle = '#fff3c4'; ctx.font = 'bold 13px Arial'; ctx.textAlign = 'center'; ctx.fillText('Keeper Nima', x, y + 82);
 }
 
+function drawApprentice(ctx, x, y) {
+  ctx.fillStyle = 'rgba(0,0,0,.28)'; ctx.beginPath(); ctx.ellipse(x, y + 58, 42, 9, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#0e7490'; rounded(ctx, x - 24, y - 26, 48, 80, 16); ctx.fill();
+  ctx.fillStyle = '#f2c48d'; ctx.beginPath(); ctx.arc(x, y - 44, 20, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#312e81'; ctx.beginPath(); ctx.arc(x, y - 56, 21, Math.PI, 0); ctx.fill();
+  ctx.fillStyle = '#fde68a'; ctx.beginPath(); ctx.arc(x + 30, y + 10, 6, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#fff3c4'; ctx.font = 'bold 13px Arial'; ctx.textAlign = 'center'; ctx.fillText('Apprentice Sara', x, y + 82);
+}
+
 function drawPlayer(ctx, state) {
   const p = state.player;
   const bob = Math.sin(p.walkPhase) * 3;
@@ -97,6 +106,11 @@ function drawMouth(ctx, state) {
   drawKeeper(ctx, 196, 356);
   drawLamp(ctx, 785, 268, state.lampsLit.has('mouthLamp'), 'MOUTH LAMP');
   drawLamp(ctx, 520, 392, state.lampsLit.has('channelLampA'), 'CHANNEL LAMP');
+  drawLamp(ctx, 340, 265, state.lampsLit.has('archLamp'), 'ARCH LAMP');
+  drawLamp(ctx, 599, 350, state.lampsLit.has('wellLamp'), 'WELL LAMP');
+  ctx.fillStyle = '#44403c'; rounded(ctx, 40, 300, 110, 120, 16); ctx.fill();
+  ctx.fillStyle = '#1c1917'; ctx.beginPath(); ctx.arc(95, 372, 26, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#facc15'; ctx.font = 'bold 13px Arial'; ctx.textAlign = 'center'; ctx.fillText('OLD KILN', 95, 434);
   ctx.fillStyle = '#78350f'; rounded(ctx, 330, 360, 118, 76, 14); ctx.fill();
   ctx.strokeStyle = '#facc15'; ctx.lineWidth = 4; for (let i = 0; i < 5; i += 1) { ctx.beginPath(); ctx.moveTo(350 + i * 18, 430); ctx.lineTo(365 + i * 18, 370); ctx.stroke(); }
   ctx.fillStyle = '#fff3c4'; ctx.font = 'bold 14px Arial'; ctx.fillText('REED BASKET', 389, 452);
@@ -116,12 +130,14 @@ function drawClock(ctx, state) {
   ctx.fillStyle = '#1e3a8a'; rounded(ctx, 600, 170, 170, 150, 18); ctx.fill();
   ctx.strokeStyle = '#facc15'; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(685, 245, 52, 0, Math.PI * 2); ctx.stroke();
   ctx.beginPath(); ctx.moveTo(685, 245); ctx.lineTo(685, 205); ctx.moveTo(685, 245); ctx.lineTo(720, 262); ctx.stroke();
-  ctx.fillStyle = '#fff3c4'; ctx.font = 'bold 15px Arial'; ctx.fillText('MEASURE • WITNESS • TURN', 685, 344);
+  ctx.fillStyle = '#fff3c4'; ctx.font = 'bold 15px Arial'; ctx.fillText('MEASURE • WITNESS • TURN', 685, 362);
   ctx.fillStyle = '#57534e'; rounded(ctx, 150, 320, 150, 112, 14); ctx.fill();
   ctx.fillStyle = state.flags.sealStamped ? '#22c55e' : '#f59e0b'; ctx.beginPath(); ctx.arc(225, 376, 28, 0, Math.PI * 2); ctx.fill();
   ctx.fillStyle = '#111827'; ctx.font = 'bold 13px Arial'; ctx.fillText(state.flags.sealStamped ? 'SEALED' : 'SEAL PRESS', 225, 381);
   drawLamp(ctx, 863, 268, state.lampsLit.has('clockLamp'), 'CLOCK LAMP');
   drawLamp(ctx, 600, 392, state.lampsLit.has('clockLampB'), 'DIAL LAMP');
+  drawLamp(ctx, 209, 194, state.lampsLit.has('stairLamp'), 'STAIR LAMP');
+  drawApprentice(ctx, 740, 396);
   drawChannel(ctx, 452);
 }
 
@@ -137,30 +153,42 @@ function drawGallery(ctx, state) {
   sky(ctx, '#111827', '#1f2937', '#120d08');
   ctx.fillStyle = '#292524'; ctx.fillRect(0, 350, 960, 190);
   ctx.fillStyle = '#44403c'; for (let x = 40; x < 960; x += 120) { rounded(ctx, x, 120, 44, 300, 12); ctx.fill(); }
+  drawLamp(ctx, 500, 414, state.lampsLit.has('channelLampB'), 'CHANNEL LAMP');
   drawSluice(ctx, 186, 316, state.sluicesOpen.has('sluiceA'), 'NORTH SLUICE');
   drawSluice(ctx, 480, 304, state.sluicesOpen.has('sluiceB'), 'MIDDLE SLUICE');
   drawSluice(ctx, 774, 316, state.sluicesOpen.has('sluiceC'), 'SOUTH SLUICE');
+  ctx.fillStyle = '#292524'; rounded(ctx, 836, 398, 84, 84, 14); ctx.fill();
+  ctx.strokeStyle = state.sluicesOpen.has('sluiceD') ? '#7dd3fc' : '#d9a441'; ctx.lineWidth = 5;
+  ctx.beginPath(); ctx.arc(878, 440, 26, 0, Math.PI * 2); ctx.stroke();
+  ctx.fillStyle = '#fff3c4'; ctx.font = 'bold 11px Arial'; ctx.textAlign = 'center'; ctx.fillText('EAST SLUICE', 878, 498);
+  ctx.fillText(state.sluicesOpen.has('sluiceD') ? 'FREE' : 'LOCKED', 878, 512);
   drawLamp(ctx, 331, 246, state.lampsLit.has('galleryLampA'), 'GALLERY LAMP');
   drawLamp(ctx, 629, 232, state.lampsLit.has('galleryLampB'), 'HIGH LAMP');
-  drawLamp(ctx, 500, 414, state.lampsLit.has('channelLampB'), 'CHANNEL LAMP');
+  drawLamp(ctx, 248, 410, state.lampsLit.has('galleryLampC'), 'LOW LAMP');
+  drawLamp(ctx, 678, 410, state.lampsLit.has('gateLamp'), 'GATE LAMP');
+  ctx.fillStyle = '#57534e'; rounded(ctx, 20, 180, 90, 90, 12); ctx.fill();
   drawChannel(ctx, 448);
 }
 
 function drawDawn(ctx, state) {
   sky(ctx, '#f59e0b', '#fde68a', '#7dd3fc'); drawMountains(ctx); drawChannel(ctx, 448);
-  ctx.fillStyle = 'rgba(255,247,230,.94)'; rounded(ctx, 250, 118, 460, 300, 22); ctx.fill();
-  ctx.strokeStyle = '#92400e'; ctx.lineWidth = 4; rounded(ctx, 250, 118, 460, 300, 22); ctx.stroke();
-  ctx.fillStyle = '#451a03'; ctx.font = 'bold 30px Georgia'; ctx.textAlign = 'center'; ctx.fillText('DAWN RECEIPT', 480, 166);
-  ctx.font = 'bold 20px Arial'; ctx.textAlign = 'left';
+  ctx.fillStyle = 'rgba(255,247,230,.94)'; rounded(ctx, 210, 96, 540, 340, 22); ctx.fill();
+  ctx.strokeStyle = '#92400e'; ctx.lineWidth = 4; rounded(ctx, 210, 96, 540, 340, 22); ctx.stroke();
+  ctx.fillStyle = '#451a03'; ctx.font = 'bold 30px Georgia'; ctx.textAlign = 'center'; ctx.fillText('DAWN RECEIPT', 480, 178);
+  ctx.font = 'bold 19px Arial'; ctx.textAlign = 'left';
   const elapsed = state.finishedAt ? Math.max(1, Math.round((state.finishedAt - state.startedAt) / 1000)) : 0;
+  const left = Math.max(0, Math.floor(state.dawnSeconds));
+  const clues = (state.flags.clue1 ? 1 : 0) + (state.flags.clue2 ? 1 : 0) + (state.flags.clue3 ? 1 : 0);
   const lines = [
-    `Lamps lit: ${state.lampsLit.size}/7  ×120 = ${state.lampsLit.size * 120}`,
-    `Sluices free: ${state.sluicesOpen.size}/3  ×180 = ${state.sluicesOpen.size * 180}`,
-    `Witness marks: ${state.marks}/12  ×40 = ${state.marks * 40}`,
+    `Lamps lit: ${state.lampsLit.size}/12  ×120 = ${state.lampsLit.size * 120}`,
+    `Sluices free: ${state.sluicesOpen.size}/4  ×180 = ${state.sluicesOpen.size * 180}`,
+    `Witness marks: ${state.marks}/20  ×40 = ${state.marks * 40}`,
+    `Clues found: ${clues}/3   Dial 7-2-3: ${state.flags.dialSolved ? 'solved' : 'open'}`,
     `Hints used: ${state.hints}   Clicks: ${state.clicks}`,
-    `Time: ${elapsed}s   Final score: ${scoreState(state)}`,
+    `Time used: ${elapsed}s   Dawn left: ${String(Math.floor(left / 60)).padStart(2, '0')}:${String(left % 60).padStart(2, '0')}`,
+    `Final score: ${scoreState(state)}`,
   ];
-  lines.forEach((line, index) => ctx.fillText(line, 300, 216 + index * 38));
+  lines.forEach((line, index) => ctx.fillText(line, 250, 208 + index * 32));
   drawKeeper(ctx, 150, 356);
   drawLamp(ctx, 820, 330, true, 'DAWN LAMP');
 }
@@ -192,5 +220,5 @@ export function drawGame(ctx, state, dt = 0) {
   ctx.fillStyle = 'rgba(18,13,8,.82)'; rounded(ctx, 14, 14, 360, 54, 14); ctx.fill();
   ctx.fillStyle = '#ffe9ad'; ctx.font = 'bold 17px Arial'; ctx.textAlign = 'left';
   ctx.fillText(scene.name, 28, 38);
-  ctx.font = 'bold 14px Arial'; ctx.fillText(`Lamps ${state.lampsLit.size}/7 • Sluices ${state.sluicesOpen.size}/3 • Marks ${state.marks}/12`, 28, 60);
+  ctx.font = 'bold 14px Arial'; ctx.fillText(`Lamps ${state.lampsLit.size}/12 • Sluices ${state.sluicesOpen.size}/4 • Marks ${state.marks}/20`, 28, 60);
 }
